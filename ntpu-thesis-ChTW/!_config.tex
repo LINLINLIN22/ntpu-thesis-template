@@ -1,0 +1,38 @@
+% ===== 論文設定 =====
+% 更動此檔即可得到一篇好的論文
+
+\newcommand{\thesistitle}{論文標題}   %論文標題
+\newcommand{\thesistitleeng}{Thesis english title} %論文標題(英文)
+\newcommand{\authorname}{某某某}       % 你的名字
+\newcommand{\authornameeng}{Mo, mo-mo } % 你的護照英文名字(", "跟"-"請保留)
+\newcommand{\studentid}{720033100}       % 學號
+\newcommand{\professor}{某老師}           % 指導教授
+\newcommand{\professoreng}{Mo, Tea-cher} % 指導教授的英文名字(", "跟"-"請保留)
+\newcommand{\totalpage}{3}      % 論文總頁數(看最後的頁碼)
+\newcommand{\schoolyearend}{114} %畢業學年度 ex. 114 學年度第二學期
+\newcommand{\schoolcountend}{2} %畢業學年度第幾學期 ex. 114 學年度第二學期
+\newcommand{\graduateyear}{115} %畢業年(民國)
+\newcommand{\graduatemonth}{8} %畢業月
+
+% ======== 這裡開始不要動 ========
+
+% 轉成西元
+\newcommand{\graduateyearAD}{\the\numexpr\graduateyear+1911\relax}
+
+% 轉成英文
+\newcommand{\graduatemontheng}{%
+  \ifcase\graduatemonth
+    \or January
+    \or February
+    \or March
+    \or April
+    \or May
+    \or June
+    \or July
+    \or August
+    \or September
+    \or October
+    \or November
+    \or December
+  \fi
+}

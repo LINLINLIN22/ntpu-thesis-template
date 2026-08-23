@@ -1,0 +1,113 @@
+\documentclass[12pt, oneside, a4paper]{book}
+
+\input{preamble}
+\input{!_config} % 參數設定
+\usepackage{wallpaper}                                          % 使用浮水印
+\CenterWallPaper{0.6}{graph/ntpu.eps}                          % 浮水印圖檔
+
+%--- 製作封面頁 ----------------------------------
+\begin{document}
+\fontsize{12}{22pt}\selectfont
+ \begin{center}
+    \huge 國立臺北大學統計學系 \\ 碩士論文
+ \end{center}
+\vspace*{2cm}
+ \begin{center}
+    \LARGE 指導教授: \professor~~博士 \\
+ \end{center}
+\vspace*{2cm}
+ \begin{center}
+    \LARGE \thesistitle\\
+         \thesistitleeng
+ \end{center}
+\vspace*{5cm}
+\begin{center}
+    \LARGE 研究生： \authorname\\
+    \LARGE 中華民國~\zhdigits{\graduateyear}~年~\zhdigits{\graduatemonth}~月
+\end{center}
+
+\newpage
+\includepdf[pages=1]{approve.pdf}     % 審定書
+\newpage
+\pagenumbering{roman}			% 羅馬文頁碼
+\pagestyle{plain}
+\include{ch0_thanks}   		% 謝誌
+\include{ch0_abstract}   	% 中英文摘要
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% 製作目錄 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage					
+\fontsize{12}{22pt}\selectfont 	% 字型大小與行距視使用的字型調整
+\fancyfoot[C]{\thepage}
+
+\setcounter{tocdepth}{2}		% 目錄層次
+
+\tableofcontents
+\newpage
+% \renewcommand{\numberline}[1]{\loflabel~#1\hspace*{1em}}% 圖目錄出現 圖 x.x 的「圖」字
+\listoffigures %圖目錄
+\newpage
+% \renewcommand{\numberline}[1]{\lotlabel~#1\hspace*{1em}}% 表目錄出現 表 x.x 的「表」字
+\listoftables % 表目錄
+
+%%%%%%%%%%%%%%%%%%%%%%%%% 正文開始 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+\pagenumbering{arabic}          % 重新開始計算頁碼-格式阿拉伯文
+\setcounter{page}{1}
+
+
+\include{ch1}   % CH1: introduction
+\ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi % 如果是偶數頁就呈現空白頁
+
+% 接下來的章節以此類推
+% \include{ch2_dist_my}                              % CH2: distribution
+% \ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi
+% \include{ch3_model_my}                             % CH3: modeling
+% \ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi
+% \include{ch4_simu}                              % CH4: simulation
+% \ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi
+% \include{ch5_summary}                           % CH5 summary and suggestion
+
+\nocite{*}               % 秀出 .bib 文獻檔中的所有文獻，若拿掉這個命令，只秀出文章所用的文獻
+%%%%%%%%%%% Reference %%%%%%%%%%%%%%%%%%%%%%
+\ifodd\count0 \else \thispagestyle{plain}\mbox{}\clearpage \fi
+% \bibliographystyle{abbrv}                 % 指定style檔
+% \bibliography{mybib}                      % 用的.bib檔名稱
+\addcontentsline{toc}{chapter}{參考文獻}
+\bibliographystyle{apacite}
+\bibliography{mybib}                      % 用的.bib檔名稱
+
+
+%%%%%%%%%%%%%%%%%%% Appendix %%%%%%%%%%%%%%%%%%%%%%%%
+
+% %\appendix                        
+% \addcontentsline{toc}{chapter}{附錄：多變量二元分配任意兩時間點之聯合機率公式證明 }% 將"附錄"的頁碼加到目錄
+% \ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi
+% \include{appendixA}        % 附錄1
+
+%\ifodd\count0 \else \thispagestyle{empty}\mbox{}\clearpage\fi
+%\include{appendixB}        % 附錄2
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+% \thispagestyle{empty}
+\begin{center}
+    \huge 著~作~權~聲~明
+\end{center}
+
+\vspace*{1cm}
+論文題目：\thesistitle
+
+論文頁數：\totalpage 頁
+
+系所組別：統計學系
+
+研究生：\authorname
+
+指導教授：\professor
+
+畢業年月：\zhdigits{\graduateyear}年\zhdigits{\graduatemonth}月
+
+本論文著作權為\authorname 所有，並受中華民國著作權法保護。
+
+\end{document}

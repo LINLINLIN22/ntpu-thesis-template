@@ -1,0 +1,56 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== 中文與字型 =====
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+% Linux/macOS 可依需求更換字型
+\setmainfont{Latin Modern Roman}
+\setCJKmainfont{TW-Kai}
+
+% ===== 不顯示頁碼 =====
+\pagestyle{empty}
+
+% ===== 頁面設定 =====
+\usepackage[
+    a4paper,
+    top=2cm,
+    bottom=2cm,
+    left=2cm,
+    right=2cm
+]{geometry}
+
+% ===== 常用套件 =====
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+
+
+% 超連結設定
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+
+
+\begin{document}
+
+
+
+這是論文審議書放置的地方，要口試通過後才有，沒有的時候請在 main.tex 註解掉以下
+資訊：
+
+\begin{lstlisting}
+\newpage
+\includepdf[pages=1]{approve.pdf}
+\end{lstlisting}
+
+
+\end{document}
