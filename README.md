@@ -5,7 +5,7 @@
 > 2. 若使用有問題開 issue 提問，也可回報問題
 > 3. 若有其他可行變更可 Pull 進來 
 
-國立臺北大學統計學系碩士論文 LaTeX 模板，提供中文與英文版本。專案基底來自 [https://github.com/ntpuccw/XeLatex/tree/main/ntpu_thesis](https://github.com/ntpuccw/XeLatex/tree/main/ntpu_thesis)。
+國立臺北大學統計學系碩士論文 LaTeX 模板，提供中文與英文版本。專案基底來自 [https://github.com/ntpuccw/XeLatex/tree/main/ntpu_thesis](https://github.com/ntpuccw/XeLatex/tree/main/ntpu_thesis)(汪老師 Github 模板)。
 
 ## 前置要求
 
